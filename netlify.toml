@@ -1,0 +1,17 @@
+# Netlify builds only the frontend, in static-demo mode: the UI serves a
+# pre-exported data snapshot from frontend/public/demo/ (no Python backend
+# on Netlify). Regenerate the snapshot with:
+#   cd backend && python -m pipeline.export_demo
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  VITE_DEMO = "1"
+
+# SPA fallback so /dashboard and /insights deep-link correctly
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

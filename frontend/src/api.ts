@@ -1,7 +1,11 @@
+import { demoApi } from "./demoApi";
 import type {
   Distribution, Filters, Meta, MomentumResponse, Neighborhood, PropertyDetail,
   RepeatSalesResponse, SearchHit, SeasonalityRow, TrendPoint, TypeTrendRow,
 } from "./types";
+
+/** Built with VITE_DEMO=1 (Netlify): serve the static snapshot instead of the API. */
+export const IS_DEMO = Boolean(import.meta.env.VITE_DEMO);
 
 function filterParams(f: Filters): URLSearchParams {
   const p = new URLSearchParams();
@@ -22,7 +26,7 @@ async function get<T>(url: string, signal?: AbortSignal): Promise<T> {
   return resp.json();
 }
 
-export const api = {
+const liveApi = {
   salesGeojson(f: Filters, limit: number, signal?: AbortSignal): Promise<GeoJSON.FeatureCollection> {
     const p = filterParams(f);
     p.set("limit", String(limit));
@@ -74,3 +78,5 @@ export const api = {
     return get("/api/insights/type-trends");
   },
 };
+
+export const api: typeof liveApi = IS_DEMO ? demoApi : liveApi;

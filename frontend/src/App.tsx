@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
-import { api } from "./api";
+import { api, IS_DEMO } from "./api";
 import DashboardPage from "./pages/DashboardPage";
 import InsightsPage from "./pages/InsightsPage";
 import MapPage from "./pages/MapPage";
@@ -25,6 +25,15 @@ export default function App() {
         </nav>
         {meta && (
           <div className="meta-badge">
+            {IS_DEMO && (
+              <>
+                <a className="demo-pill" href="https://github.com/TylerJForstrom/NYCRealEstateMap"
+                  target="_blank" rel="noopener noreferrer"
+                  title="This deployment serves a 25k-sale static snapshot; the full app runs FastAPI + PostGIS — see the repo">
+                  static demo
+                </a>{" "}
+              </>
+            )}
             <b>{num(meta.clean_sales_count)}</b> market sales ·{" "}
             <b>{num(meta.properties_count)}</b> properties · data through{" "}
             <b>{meta.max_date ?? "—"}</b> · NYC Open Data (DOF)

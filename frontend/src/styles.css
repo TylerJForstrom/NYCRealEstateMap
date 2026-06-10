@@ -38,6 +38,12 @@ body { background: var(--bg); color: var(--text); font-size: 14px; }
 .nav a:hover { color: var(--text); }
 .topbar .meta-badge { margin-left: auto; color: var(--text-dim); font-size: 12px; white-space: nowrap; }
 .meta-badge b { color: var(--text); font-weight: 600; }
+.demo-pill {
+  background: rgba(255, 183, 77, .15); border: 1px solid var(--accent-2);
+  color: var(--accent-2); border-radius: 10px; padding: 2px 8px;
+  font-size: 11px; text-decoration: none; font-weight: 600;
+}
+.demo-pill:hover { background: rgba(255, 183, 77, .28); }
 
 /* ---------- map layout ---------- */
 .map-layout { display: flex; flex: 1; min-height: 0; position: relative; }
