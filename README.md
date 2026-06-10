@@ -15,6 +15,8 @@ legally public data** from NYC Open Data.
 
 ![Trends dashboard](docs/screenshots/dashboard.png)
 
+![Market insights](docs/screenshots/insights-quadrant.png)
+
 ## Data sources (all public, no scraping)
 
 | Dataset | ID | Role |
@@ -119,6 +121,17 @@ Interactive docs at `http://localhost:8000/docs`. Highlights:
 | `GET /api/distribution?neighborhood_id=` | Price histogram (p1–p99, SQL `width_bucket`) |
 | `GET /api/search?q=` | Trigram address search |
 | `GET /api/meta` | Filter metadata + dataset freshness |
+| `GET /api/insights/momentum` | Per-neighborhood YoY $/ft², price & volume change (12 mo vs prior 12) |
+| `GET /api/insights/repeat-sales` | Realized annualized appreciation from same-property sale pairs (≥2 yr holding) |
+| `GET /api/insights/seasonality` | Average volume & median $/ft² by calendar month |
+| `GET /api/insights/type-trends` | Monthly median price by property type |
+
+The **Insights** tab turns these into buy-side analysis: a price-level vs.
+momentum quadrant chart (cheap-and-rising vs. expensive-and-falling),
+top rising/falling neighborhoods, realized returns by borough computed from
+repeat sales of the same properties, market liquidity shifts, seasonality,
+and a methodology card covering the data's sharp edges (composition shifts,
+closing lag, missing floor area for co-ops/condos).
 
 ## Tests
 

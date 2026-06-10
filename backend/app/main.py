@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
 from .db import pool
-from .routers import neighborhoods, sales, trends
+from .routers import insights, neighborhoods, sales, trends
 
 
 @asynccontextmanager
@@ -33,6 +33,7 @@ app.add_middleware(
 app.include_router(sales.router)
 app.include_router(neighborhoods.router)
 app.include_router(trends.router)
+app.include_router(insights.router)
 
 
 @app.get("/api/health")

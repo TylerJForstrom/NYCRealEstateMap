@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
 import { api } from "./api";
 import DashboardPage from "./pages/DashboardPage";
+import InsightsPage from "./pages/InsightsPage";
 import MapPage from "./pages/MapPage";
 import type { Meta } from "./types";
 import { num } from "./format";
@@ -20,6 +21,7 @@ export default function App() {
         <nav className="nav">
           <NavLink to="/map">Map</NavLink>
           <NavLink to="/dashboard">Dashboard</NavLink>
+          <NavLink to="/insights">Insights</NavLink>
         </nav>
         {meta && (
           <div className="meta-badge">
@@ -32,6 +34,7 @@ export default function App() {
       <Routes>
         <Route path="/map" element={<MapPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/insights" element={<InsightsPage />} />
         <Route path="*" element={<Navigate to="/map" replace />} />
       </Routes>
     </div>

@@ -1,5 +1,6 @@
 import type {
-  Distribution, Filters, Meta, Neighborhood, PropertyDetail, SearchHit, TrendPoint,
+  Distribution, Filters, Meta, MomentumResponse, Neighborhood, PropertyDetail,
+  RepeatSalesResponse, SearchHit, SeasonalityRow, TrendPoint, TypeTrendRow,
 } from "./types";
 
 function filterParams(f: Filters): URLSearchParams {
@@ -59,5 +60,17 @@ export const api = {
   },
   search(q: string, signal?: AbortSignal): Promise<SearchHit[]> {
     return get(`/api/search?q=${encodeURIComponent(q)}`, signal);
+  },
+  momentum(): Promise<MomentumResponse> {
+    return get("/api/insights/momentum");
+  },
+  repeatSales(): Promise<RepeatSalesResponse> {
+    return get("/api/insights/repeat-sales");
+  },
+  seasonality(): Promise<SeasonalityRow[]> {
+    return get("/api/insights/seasonality");
+  },
+  typeTrends(): Promise<TypeTrendRow[]> {
+    return get("/api/insights/type-trends");
   },
 };

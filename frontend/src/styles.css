@@ -165,6 +165,25 @@ body { background: var(--bg); color: var(--text); font-size: 14px; }
 .chart-card h3 { margin: 0 0 4px; font-size: 14px; }
 .chart-card .hint { color: var(--text-dim); font-size: 12px; margin-bottom: 10px; }
 
+/* ---------- insights ---------- */
+.insights-header h2 { margin: 0 0 4px; font-size: 20px; }
+.insights-header p { color: var(--text-dim); font-size: 13px; margin: 0 0 16px; max-width: 880px; }
+.stat-card .v { line-height: 1.25; }
+.stat-card.accent-up { border-left: 3px solid var(--good); }
+.stat-card.accent-down { border-left: 3px solid var(--bad); }
+.rank-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.rank-table th {
+  text-align: left; color: var(--text-dim); font-weight: 500; padding: 6px 8px;
+  border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: .5px;
+}
+.rank-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.rank-table .dim { color: var(--text-dim); }
+.rank-table .up, .up { color: var(--good); }
+.rank-table .down, .down { color: var(--bad); }
+.insights-note ul { margin: 6px 0 0; padding-left: 18px; color: var(--text-dim); font-size: 12.5px; line-height: 1.55; }
+.insights-note li { margin-bottom: 6px; }
+.insights-note b { color: var(--text); }
+
 .maplibregl-popup-content {
   background: var(--panel) !important; color: var(--text) !important;
   border: 1px solid var(--border); border-radius: 8px !important;

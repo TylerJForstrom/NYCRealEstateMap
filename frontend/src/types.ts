@@ -83,6 +83,45 @@ export interface SearchHit {
   lat: number;
 }
 
+export interface MomentumRow {
+  id: number;
+  name: string;
+  borough: string;
+  cur_ppsf: number;
+  prev_ppsf: number;
+  ppsf_change: number;
+  cur_price: number;
+  price_change: number | null;
+  cur_n: number;
+  prev_n: number;
+  ppsf_n: number;
+  volume_change: number | null;
+}
+
+export interface MomentumResponse {
+  anchor: string;
+  rows: MomentumRow[];
+}
+
+export interface RepeatSalesResponse {
+  citywide: { pairs: number; annualized: number };
+  boroughs: { borough: string; pairs: number; annualized: number }[];
+  neighborhoods: { id: number; name: string; borough: string; pairs: number; annualized: number }[];
+}
+
+export interface SeasonalityRow {
+  month: number;
+  avg_sales: number;
+  median_ppsf: number;
+}
+
+export interface TypeTrendRow {
+  month: string;
+  group: string;
+  median_price: number;
+  n: number;
+}
+
 export const GROUP_LABELS: Record<string, string> = {
   one_family: "1-family",
   two_family: "2-family",
