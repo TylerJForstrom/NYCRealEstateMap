@@ -183,11 +183,18 @@ def post_ingest_quality(z_threshold: float = 6.0) -> None:
     """Neighborhood assignment, outlier flags, stats refresh."""
     with connect() as conn:
         cur = conn.execute(ASSIGN_NEIGHBORHOODS)
-        print(f"quality: assigned neighborhoods to {cur.rowcount} properties")
+        print(f"quality: assigned neighborhoods to {cur.rowcount} properties", flush=True)
+        conn.commit()
+        # Refresh planner stats before the outlier pass: right after a bulk
+        # load the stats can claim neighborhood_id is all-NULL, which bait the
+        # planner into a quadratic nested-loop plan for OUTLIER_SQL.
+        conn.execute("ANALYZE properties")
+        conn.execute("ANALYZE sales")
+        conn.commit()
         cur = conn.execute(OUTLIER_SQL, {"z": z_threshold})
-        print(f"quality: outlier flags changed on {cur.rowcount} sales")
+        print(f"quality: outlier flags changed on {cur.rowcount} sales", flush=True)
         cur = conn.execute(PPSF_GUARD_SQL)
-        print(f"quality: ppsf guard flagged {cur.rowcount} sales")
+        print(f"quality: ppsf guard flagged {cur.rowcount} sales", flush=True)
         conn.commit()
 
         populated = conn.execute(

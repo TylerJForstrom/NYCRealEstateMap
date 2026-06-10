@@ -7,6 +7,14 @@ legally public data** from NYC Open Data.
 
 ![stack](https://img.shields.io/badge/stack-FastAPI%20·%20PostGIS%20·%20React%20·%20MapLibre-blue)
 
+![Clustered sales map](docs/screenshots/map-clusters.png)
+
+| Heatmap | Neighborhood choropleth |
+|---|---|
+| ![Heatmap](docs/screenshots/map-heatmap.png) | ![Choropleth](docs/screenshots/map-choropleth.png) |
+
+![Trends dashboard](docs/screenshots/dashboard.png)
+
 ## Data sources (all public, no scraping)
 
 | Dataset | ID | Role |

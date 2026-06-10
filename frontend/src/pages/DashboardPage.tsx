@@ -85,7 +85,7 @@ export default function DashboardPage() {
         </div>
         <div className="stat-card">
           <div className="k">Median $/ft²</div>
-          <div className="v">{latest?.median_ppsf ? money(latest.median_ppsf) : "—"}</div>
+          <div className="v">{latest?.median_ppsf ? moneyFull(latest.median_ppsf) : "—"}</div>
           <div className="d">latest month with data</div>
         </div>
         <div className="stat-card">

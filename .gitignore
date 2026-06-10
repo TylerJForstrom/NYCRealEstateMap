@@ -17,6 +17,7 @@ dist/
 .env
 *.local
 
-# editor
+# editor / local harness config (machine-specific paths)
 .vscode/
 .idea/
+.claude/

@@ -80,6 +80,12 @@ export default function MapView({ sales, ntas, mode, onSelectProperty, flyTo }: 
         clusterMaxZoom: 14,
         clusterRadius: 46,
       });
+      // Unclustered copy for the heatmap: a heatmap over a clustered source
+      // would only see one point per cluster.
+      map.addSource("sales-raw", {
+        type: "geojson",
+        data: salesRef.current ?? { type: "FeatureCollection", features: [] },
+      });
       map.addSource("ntas", {
         type: "geojson",
         data: ntasRef.current ?? { type: "FeatureCollection", features: [] },
@@ -95,11 +101,11 @@ export default function MapView({ sales, ntas, mode, onSelectProperty, flyTo }: 
       });
 
       map.addLayer({
-        id: "heat", type: "heatmap", source: "sales", maxzoom: 15,
+        id: "heat", type: "heatmap", source: "sales-raw", maxzoom: 15,
         paint: {
-          "heatmap-weight": ["interpolate", ["linear"], ["get", "price"], 0, 0.15, 1_000_000, 0.5, 4_000_000, 1],
-          "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 9, 0.6, 15, 2.4],
-          "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 9, 9, 15, 26],
+          "heatmap-weight": ["interpolate", ["linear"], ["get", "price"], 0, 0.02, 1_000_000, 0.12, 5_000_000, 0.5],
+          "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 9, 0.25, 12, 0.9, 15, 2.2],
+          "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 9, 7, 12, 14, 15, 26],
           "heatmap-color": [
             "interpolate", ["linear"], ["heatmap-density"],
             0, "rgba(0,0,0,0)",
@@ -210,6 +216,7 @@ export default function MapView({ sales, ntas, mode, onSelectProperty, flyTo }: 
     const map = mapRef.current;
     if (map && loadedRef.current && sales) {
       (map.getSource("sales") as maplibregl.GeoJSONSource | undefined)?.setData(sales);
+      (map.getSource("sales-raw") as maplibregl.GeoJSONSource | undefined)?.setData(sales);
     }
   }, [sales]);
 
