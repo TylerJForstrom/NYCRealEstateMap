@@ -1,0 +1,22 @@
+# local toolchain (portable node/postgres) and data
+.tools/
+.data/
+pgdata/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# node
+node_modules/
+dist/
+
+# secrets / local config
+.env
+*.local
+
+# editor
+.vscode/
+.idea/

@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: nycrealestate
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nycrealestate"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/nycrealestate
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "python migrate.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+
+  # Daily refresh: incremental tail of both DOF datasets + quality pass.
+  pipeline:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/nycrealestate
+      SOCRATA_APP_TOKEN: ${SOCRATA_APP_TOKEN:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "while true; do python -m pipeline.run daily || true; sleep 86400; done"
+    volumes:
+      - pipeline_data:/data
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
+  pipeline_data:
